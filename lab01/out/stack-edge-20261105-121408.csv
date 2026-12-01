@@ -1,0 +1,20 @@
+timestamp,role,tag,name,cpu_pct,mem_usage,mem_pct,net_io,block_io,pids
+2026-11-05T12:14:10+08:00,edge,watch,cnc302-mosquitto,1.86%,11.5MiB / 128MiB,8.99%,2.6MB / 2.26MB,7.13MB / 336kB,167
+2026-11-05T12:14:16+08:00,edge,watch,cnc302-mosquitto,1.45%,11.85MiB / 128MiB,9.26%,2.72MB / 2.36MB,7.13MB / 336kB,167
+2026-11-05T12:14:23+08:00,edge,watch,cnc302-mosquitto,1.44%,11.98MiB / 128MiB,9.36%,2.84MB / 2.47MB,7.13MB / 344kB,167
+2026-11-05T12:14:29+08:00,edge,watch,cnc302-mosquitto,1.27%,11.8MiB / 128MiB,9.22%,2.97MB / 2.57MB,7.13MB / 344kB,167
+2026-11-05T12:14:35+08:00,edge,watch,cnc302-mosquitto,1.38%,11.85MiB / 128MiB,9.26%,3.09MB / 2.67MB,7.13MB / 344kB,167
+2026-11-05T12:14:42+08:00,edge,watch,cnc302-mosquitto,1.31%,11.67MiB / 128MiB,9.12%,3.21MB / 2.78MB,7.13MB / 344kB,168
+2026-11-05T12:14:48+08:00,edge,watch,cnc302-mosquitto,1.26%,11.64MiB / 128MiB,9.09%,3.34MB / 2.88MB,7.13MB / 344kB,168
+2026-11-05T12:14:54+08:00,edge,watch,cnc302-mosquitto,1.27%,11.84MiB / 128MiB,9.25%,3.46MB / 2.98MB,7.13MB / 344kB,168
+2026-11-05T12:15:01+08:00,edge,watch,cnc302-mosquitto,1.36%,12.01MiB / 128MiB,9.38%,3.58MB / 3.08MB,7.13MB / 344kB,168
+2026-11-05T12:15:07+08:00,edge,watch,cnc302-mosquitto,1.40%,11.58MiB / 128MiB,9.05%,3.7MB / 3.19MB,7.13MB / 344kB,168
+2026-11-05T12:15:13+08:00,edge,watch,cnc302-mosquitto,1.40%,11.84MiB / 128MiB,9.25%,3.82MB / 3.29MB,7.13MB / 344kB,169
+2026-11-05T12:15:20+08:00,edge,watch,cnc302-mosquitto,1.59%,11.87MiB / 128MiB,9.27%,3.94MB / 3.39MB,7.13MB / 344kB,169
+2026-11-05T12:15:26+08:00,edge,watch,cnc302-mosquitto,1.28%,12.08MiB / 128MiB,9.44%,4.06MB / 3.49MB,7.13MB / 352kB,169
+2026-11-05T12:15:32+08:00,edge,watch,cnc302-mosquitto,1.27%,12.05MiB / 128MiB,9.42%,4.19MB / 3.59MB,7.13MB / 352kB,169
+2026-11-05T12:15:39+08:00,edge,watch,cnc302-mosquitto,1.38%,12.01MiB / 128MiB,9.38%,4.31MB / 3.69MB,7.13MB / 352kB,169
+2026-11-05T12:15:45+08:00,edge,watch,cnc302-mosquitto,1.23%,11.73MiB / 128MiB,9.16%,4.43MB / 3.8MB,7.13MB / 352kB,170
+2026-11-05T12:15:51+08:00,edge,watch,cnc302-mosquitto,1.30%,12.07MiB / 128MiB,9.43%,4.55MB / 3.9MB,7.13MB / 352kB,170
+2026-11-05T12:15:58+08:00,edge,watch,cnc302-mosquitto,1.24%,12.08MiB / 128MiB,9.44%,4.67MB / 4MB,7.13MB / 352kB,170
+2026-11-05T12:16:04+08:00,edge,watch,cnc302-mosquitto,1.25%,12.01MiB / 128MiB,9.38%,4.79MB / 4.1MB,7.13MB / 352kB,170
