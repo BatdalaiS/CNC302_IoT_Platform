@@ -1,0 +1,6 @@
+ts,elapsed_s,target,label,broker_connections,broker_msg_in_rate,broker_dropped_total,broker_store_count,emqx_connections,emqx_live_connections,emqx_topics,emqx_subscriptions,emqx_msg_received,emqx_msg_sent,emqx_msg_dropped,emqx_retained,cpu_emqx,mem_emqx_mib,mem_emqx_pct,cpu_mosquitto,mem_mosquitto_mib,mem_mosquitto_pct,cpu_influxdb,mem_influxdb_mib,mem_influxdb_pct,cpu_total_pct,load1,mem_available_mib,swap_used_mib,swap_in_pages_s,swap_out_pages_s,net_tx_mbit,net_rx_mbit,temp_c,throttled
+2026-12-16T15:29:25.020464+00:00,0.0,cloud,precheck,1,,0,,1,1,2,2,0,0,0,3,2.49,232.1,22.66,,,,0.33,47.0,4.59,3.34,0.24,6354.1,0.0,0.0,0.0,0.0,0.0,,
+2026-12-16T15:29:32.477259+00:00,7.5,cloud,precheck,1,0.0,0,,1,1,2,2,0,0,0,3,3.95,231.8,22.64,,,,0.37,46.5,4.54,4.88,0.22,6351.6,0.0,0.0,0.0,0.0,0.0,,
+2026-12-16T15:29:39.945716+00:00,14.9,cloud,precheck,1,0.0,0,,1,1,2,2,0,0,0,3,4.09,231.6,22.62,,,,1.48,48.0,4.69,6.22,0.19,6393.4,0.0,0.0,0.0,0.0,0.0,,
+2026-12-16T15:29:47.417470+00:00,22.4,cloud,precheck,1,0.0,0,,1,1,2,2,0,0,0,3,3.34,231.9,22.64,,,,0.39,47.3,4.62,7.62,0.17,6387.3,0.0,0.0,0.0,0.0,0.0,,
+2026-12-16T15:29:54.980414+00:00,30.0,cloud,precheck,1,0.0,0,,1,1,2,2,0,0,0,3,2.35,231.9,22.64,,,,0.31,48.7,4.76,3.29,0.22,6368.0,0.0,0.0,0.0,0.0,0.0,,
