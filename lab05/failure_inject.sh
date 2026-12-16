@@ -111,10 +111,10 @@ uplink_down() {
   │ дараалалд хадгалж эхэлнэ (store-and-forward).
   │ Буцаах:  bash $0 uplink-up   эсвэл   bash $0 restore"
 
-  if iptables_ok && $SUDO iptables -I OUTPUT -p tcp -d "$CLOUD_HOST" \
+  if iptables_ok && $SUDO iptables -I DOCKER-USER -p tcp -d "$CLOUD_HOST" \
        --dport "$CLOUD_PORT" -j DROP 2>/dev/null; then
     echo "iptables" > "$STATE"; event 0
-    note "▼ Өгсөх урсгал тасарлаа (iptables OUTPUT DROP → $CLOUD_HOST:$CLOUD_PORT)"
+    note "▼ Өгсөх урсгал тасарлаа (iptables DOCKER-USER DROP → $CLOUD_HOST:$CLOUD_PORT)"
     return 0
   fi
 
@@ -151,7 +151,7 @@ uplink_up() {
   │ дараалалд хуримтлагдсан мессежээ үүл рүү урсгаж эхэлнэ."
   case "$kind" in
     iptables)
-      $SUDO iptables -D OUTPUT -p tcp -d "$CLOUD_HOST" \
+      $SUDO iptables -D DOCKER-USER -p tcp -d "$CLOUD_HOST" \
         --dport "$CLOUD_PORT" -j DROP 2>/dev/null || \
         note "  ⚠ iptables дүрэм олдсонгүй (аль хэдийн устсан байж болно)"
       ;;
@@ -315,7 +315,7 @@ case "$MODE" in
     docker compose -f "$CLOUD_COMPOSE" ps 2>/dev/null || true
     if iptables_ok; then
       echo "  Үлдсэн iptables дүрэм (хоосон байх ёстой):"
-      $SUDO iptables -S OUTPUT 2>/dev/null | grep -- "--dport $CLOUD_PORT" || echo "    (алга — зөв)"
+      $SUDO iptables -S DOCKER-USER 2>/dev/null | grep -- "--dport $CLOUD_PORT" || echo "    (алга — зөв)"
     fi
     ;;
 

@@ -1,0 +1,34 @@
+{
+  "run_id": "influx30",
+  "via": "edge",
+  "sent_ok": 1783,
+  "stored": 1767,
+  "lost": 16,
+  "loss_pct": 0.897,
+  "gaps": [
+    {
+      "from": 715,
+      "to": 716,
+      "count": 2,
+      "seconds": 0.1
+    },
+    {
+      "from": 719,
+      "to": 732,
+      "count": 14,
+      "seconds": 1.3
+    }
+  ],
+  "bridge_down_events": 16,
+  "bridge_down_seconds": 942.1,
+  "sent_while_bridge_down": 0,
+  "lost_while_bridge_down": 0,
+  "loss_pct_while_bridge_down": 0.0,
+  "sent_while_bridge_up": 1783,
+  "lost_while_bridge_up": 16,
+  "loss_pct_while_bridge_up": 0.897,
+  "disconnects": 0,
+  "reconnects": 0,
+  "publish_failed": 0,
+  "qos": 1
+}
