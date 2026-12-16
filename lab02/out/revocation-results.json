@@ -1,0 +1,21 @@
+{
+  "authentication": {
+    "valid_login": true,
+    "anonymous_rejected": true
+  },
+  "dev0001": {
+    "revoke_succeeded": true,
+    "session_disconnected": true,
+    "disconnect_seconds": 0.346,
+    "new_login_rejected": true
+  },
+  "dev0002_user_only": {
+    "delete_http": 204,
+    "session_still_connected": true
+  },
+  "dev0002": {
+    "revoke_succeeded": true,
+    "session_disconnected": true,
+    "disconnect_seconds": 0.235
+  }
+}

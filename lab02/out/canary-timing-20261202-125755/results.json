@@ -1,0 +1,14 @@
+{
+  "rollout_id": "6680a8d5",
+  "canary_seconds": 2.519,
+  "full_wave_seconds": 7.132,
+  "total_seconds": 9.65,
+  "canary": {
+    "UPDATED": 4,
+    "pending": 16
+  },
+  "final": {
+    "UPDATED": 18,
+    "ROLLED_BACK": 2
+  }
+}
