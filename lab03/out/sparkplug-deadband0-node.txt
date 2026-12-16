@@ -1,0 +1,9 @@
+→ NBIRTH  spBv1.0/cnc302/NBIRTH/edge01  seq=0
+→ DBIRTH  dev00  seq=1  (3 метрик зарлав)
+→ DBIRTH  dev01  seq=2  (3 метрик зарлав)
+→ DBIRTH  dev02  seq=3  (3 метрик зарлав)
+
+→ DDATA илгээж эхэллээ (30.0s). Анхаар: нэр биш ALIAS дамжина.
+
+
+→ DISCONNECT 0x04 → брокер NDEATH нийтэлнэ.  Нийт 90 DDATA илгээв.
