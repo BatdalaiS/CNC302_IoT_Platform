@@ -1,0 +1,48 @@
+[18:42:32.264] → spBv1.0/cnc302/# сонсож байна (120.0s)…
+[18:42:32.294] 
+[18:42:41.108] ◆ NBIRTH  spBv1.0/cnc302/NBIRTH/edge01  seq=0  метрик=4
+[18:42:41.140] ◆ DBIRTH  spBv1.0/cnc302/DBIRTH/edge01/dev00  seq=1  метрик=3
+[18:42:41.165] ◆ DBIRTH  spBv1.0/cnc302/DBIRTH/edge01/dev01  seq=2  метрик=3
+[18:42:41.195]   DDATA   dev00    seq=3    temperature=24.89, humidity=46.4, vibration=0.408
+[18:42:41.222]   DDATA   dev01    seq=4    temperature=23.3, humidity=42.7, vibration=0.364
+[18:42:42.148]   DDATA   dev00    seq=5    temperature=22.36, humidity=44.3, vibration=0.357
+[18:42:42.190]   DDATA   dev01    seq=6    temperature=24.79, humidity=45.5, vibration=0.39
+[18:42:43.160]   DDATA   dev00    seq=7    temperature=24.26, humidity=41.1, vibration=0.364
+[18:42:43.191]   DDATA   dev01    seq=8    temperature=24.68, humidity=43.7, vibration=0.368
+[18:42:44.186]   DDATA   dev00    seq=9    temperature=24.62, humidity=44.0, vibration=0.351
+[18:42:44.231]   DDATA   dev01    seq=10   temperature=23.01, humidity=46.7, vibration=0.361
+[18:42:45.186]   DDATA   dev00    seq=11   temperature=25.52, humidity=44.3, vibration=0.409
+[18:42:45.218]   DDATA   dev01    seq=12   temperature=21.8, humidity=44.3, vibration=0.389
+[18:42:46.177]   DDATA   dev00    seq=13   temperature=23.6, humidity=44.4, vibration=0.389
+[18:42:46.206]   DDATA   dev01    seq=14   temperature=24.99, humidity=45.5, vibration=0.385
+[18:42:47.174]   DDATA   dev00    seq=15   temperature=23.39, humidity=44.7, vibration=0.364
+[18:42:47.211]   DDATA   dev01    seq=16   temperature=23.44, humidity=41.0, vibration=0.39
+[18:42:48.186]   DDATA   dev00    seq=17   temperature=23.35, humidity=46.6, vibration=0.38
+[18:42:48.220]   DDATA   dev01    seq=18   temperature=24.58, humidity=45.2, vibration=0.385
+[18:42:49.185]   DDATA   dev00    seq=19   temperature=23.47, humidity=50.7, vibration=0.366
+[18:42:49.214]   DDATA   dev01    seq=20   temperature=24.61, humidity=48.1, vibration=0.398
+[18:42:50.219]   DDATA   dev00    seq=21   temperature=24.35, humidity=42.1, vibration=0.359
+[18:42:50.268]   DDATA   dev01    seq=22   temperature=23.44, humidity=43.2, vibration=0.425
+[18:42:51.196]   DDATA   dev00    seq=23   temperature=23.81, humidity=42.6, vibration=0.398
+[18:42:51.232]   DDATA   dev01    seq=24   temperature=24.24, humidity=45.8, vibration=0.371
+[18:42:52.204]   DDATA   dev00    seq=25   temperature=23.76, vibration=0.368
+[18:42:52.235]   DDATA   dev01    seq=26   temperature=19.86, humidity=44.2, vibration=0.37
+[18:42:53.212]   DDATA   dev00    seq=27   temperature=23.06, humidity=41.7, vibration=0.367
+[18:42:53.248]   DDATA   dev01    seq=28   temperature=23.62, humidity=45.7, vibration=0.358
+[18:42:54.226]   DDATA   dev00    seq=29   temperature=23.87, humidity=44.8, vibration=0.364
+[18:42:54.262]   DDATA   dev01    seq=30   temperature=24.69, humidity=48.0, vibration=0.438
+[18:42:55.241]   DDATA   dev00    seq=31   temperature=24.94, humidity=45.3, vibration=0.391
+[18:42:55.276]   DDATA   dev01    seq=32   temperature=23.63, humidity=44.5, vibration=0.388
+[18:43:41.110] ✖ NDEATH  edge01 салав (bdSeq=0)
+[18:44:33.751] 
+[18:44:33.783] ════════════════════════════════════════════════════════════
+[18:44:33.825]   ДҮН
+[18:44:33.861] ════════════════════════════════════════════════════════════
+[18:44:33.910]   NBIRTH   1
+[18:44:33.937]   DBIRTH   2
+[18:44:33.976]   DDATA    30
+[18:44:33.100]   NDATA    0
+[18:44:33.103]   NDEATH   1
+[18:44:33.105]   Танигдсан alias: 7 (0=bdSeq, 1=Node Control/Rebirth, 2=Properties/Hardware, 3=Properties/OS, 10=temperature…)
+[18:44:33.110] 
+[18:44:33.113]   ✓ Дарааллын тасалдал илрээгүй.

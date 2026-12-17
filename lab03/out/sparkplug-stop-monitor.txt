@@ -1,0 +1,60 @@
+[14:58:50.850] → spBv1.0/cnc302/# сонсож байна (120.0s)…
+[14:58:50.855] 
+[14:58:56.348] ◆ NBIRTH  spBv1.0/cnc302/NBIRTH/edge01  seq=0  метрик=4
+[14:58:56.355] ◆ DBIRTH  spBv1.0/cnc302/DBIRTH/edge01/dev00  seq=1  метрик=3
+[14:58:56.361] ◆ DBIRTH  spBv1.0/cnc302/DBIRTH/edge01/dev01  seq=2  метрик=3
+[14:58:56.365]   DDATA   dev00    seq=3    temperature=25.57, humidity=42.9, vibration=0.38
+[14:58:56.369]   DDATA   dev01    seq=4    temperature=23.65, humidity=46.0, vibration=0.433
+[14:58:57.350]   DDATA   dev00    seq=5    temperature=24.45, humidity=45.0, vibration=0.429
+[14:58:57.356]   DDATA   dev01    seq=6    temperature=23.08, humidity=46.5, vibration=0.412
+[14:58:58.351]   DDATA   dev00    seq=7    temperature=25.06, humidity=44.4, vibration=0.413
+[14:58:58.355]   DDATA   dev01    seq=8    temperature=22.05, humidity=45.8, vibration=0.389
+[14:58:59.350]   DDATA   dev00    seq=9    temperature=25.58, humidity=44.8, vibration=0.436
+[14:58:59.358]   DDATA   dev01    seq=10   temperature=23.7, humidity=43.2, vibration=0.413
+[14:59:00.351]   DDATA   dev00    seq=11   temperature=24.58, humidity=44.4, vibration=0.365
+[14:59:00.356]   DDATA   dev01    seq=12   temperature=22.93, humidity=43.3, vibration=0.372
+[14:59:01.353]   DDATA   dev00    seq=13   temperature=24.06, humidity=42.0, vibration=0.393
+[14:59:01.360]   DDATA   dev01    seq=14   temperature=24.75, humidity=43.1, vibration=0.365
+[14:59:02.350]   DDATA   dev00    seq=15   temperature=23.85, humidity=45.8, vibration=0.396
+[14:59:02.356]   DDATA   dev01    seq=16   temperature=23.79, humidity=45.6, vibration=0.37
+[14:59:03.351]   DDATA   dev00    seq=17   temperature=25.86, humidity=43.3, vibration=0.415
+[14:59:03.356]   DDATA   dev01    seq=18   temperature=24.46, humidity=45.9, vibration=0.385
+[14:59:04.362]   DDATA   dev00    seq=19   temperature=22.89, humidity=44.5, vibration=0.356
+[14:59:04.368]   DDATA   dev01    seq=20   temperature=22.88, humidity=41.5, vibration=0.441
+[14:59:05.356]   DDATA   dev00    seq=21   temperature=24.92, humidity=47.9, vibration=0.4
+[14:59:05.361]   DDATA   dev01    seq=22   temperature=25.75, humidity=44.9, vibration=0.411
+[14:59:06.354]   DDATA   dev00    seq=23   temperature=23.32, humidity=44.9, vibration=0.396
+[14:59:06.358]   DDATA   dev01    seq=24   temperature=25.05, humidity=46.7, vibration=0.398
+[14:59:07.357]   DDATA   dev00    seq=25   temperature=25.22, humidity=42.7, vibration=0.397
+[14:59:07.364]   DDATA   dev01    seq=26   temperature=22.27, humidity=47.1, vibration=0.39
+[14:59:08.357]   DDATA   dev00    seq=27   temperature=26.21, humidity=47.5, vibration=0.396
+[14:59:08.362]   DDATA   dev01    seq=28   temperature=23.2, humidity=43.6, vibration=0.369
+[14:59:09.363]   DDATA   dev00    seq=29   temperature=25.18, humidity=44.7, vibration=0.367
+[14:59:09.371]   DDATA   dev01    seq=30   temperature=22.99, humidity=44.8, vibration=0.368
+[14:59:10.362]   DDATA   dev00    seq=31   temperature=24.63, humidity=43.3, vibration=0.372
+[14:59:10.369]   DDATA   dev01    seq=32   temperature=23.01, humidity=47.5, vibration=0.38
+[14:59:11.360]   DDATA   dev00    seq=33   temperature=26.92, humidity=45.4, vibration=0.354
+[14:59:11.366]   DDATA   dev01    seq=34   temperature=25.28, humidity=45.6, vibration=0.395
+[14:59:12.366]   DDATA   dev00    seq=35   temperature=22.96, humidity=43.7, vibration=0.401
+[14:59:12.378]   DDATA   dev01    seq=36   temperature=24.19, humidity=43.6
+[14:59:13.366]   DDATA   dev00    seq=37   temperature=24.14, humidity=48.9, vibration=0.411
+[14:59:13.372]   DDATA   dev01    seq=38   temperature=22.62, humidity=46.2, vibration=0.373
+[14:59:14.363]   DDATA   dev00    seq=39   temperature=24.83, humidity=42.5, vibration=0.375
+[14:59:14.368]   DDATA   dev01    seq=40   temperature=24.02, humidity=50.7, vibration=0.407
+[14:59:15.365]   DDATA   dev00    seq=41   temperature=22.64, humidity=43.7, vibration=0.395
+[14:59:15.371]   DDATA   dev01    seq=42   temperature=26.17, humidity=44.6, vibration=0.363
+[14:59:16.370]   DDATA   dev00    seq=43   temperature=23.47, humidity=44.5, vibration=0.4
+[14:59:16.377]   DDATA   dev01    seq=44   temperature=24.34, humidity=45.5, vibration=0.406
+[14:59:23.483] ✖ NDEATH  edge01 салав (bdSeq=0)
+[15:00:51.598] 
+[15:00:51.610] ════════════════════════════════════════════════════════════
+[15:00:51.626]   ДҮН
+[15:00:51.638] ════════════════════════════════════════════════════════════
+[15:00:51.647]   NBIRTH   1
+[15:00:51.654]   DBIRTH   2
+[15:00:51.660]   DDATA    42
+[15:00:51.664]   NDATA    0
+[15:00:51.667]   NDEATH   1
+[15:00:51.671]   Танигдсан alias: 7 (0=bdSeq, 1=Node Control/Rebirth, 2=Properties/Hardware, 3=Properties/OS, 10=temperature…)
+[15:00:51.675] 
+[15:00:51.679]   ✓ Дарааллын тасалдал илрээгүй.

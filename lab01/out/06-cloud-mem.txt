@@ -1,0 +1,5 @@
+NAME              MEM USAGE / LIMIT
+cnc302-registry   51.64MiB / 384MiB
+cnc302-grafana    69.57MiB / 512MiB
+cnc302-influxdb   29.01MiB / 1GiB
+cnc302-emqx       236.9MiB / 1GiB

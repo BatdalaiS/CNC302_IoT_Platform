@@ -1,0 +1,40 @@
+{
+  "run_id": "brokerkill20",
+  "via": "edge",
+  "sent_ok": 2150,
+  "stored": 1722,
+  "lost": 428,
+  "loss_pct": 19.907,
+  "gaps": [
+    {
+      "from": 1407,
+      "to": 1834,
+      "count": 428,
+      "seconds": 43.1
+    }
+  ],
+  "bridge_down_events": 16,
+  "bridge_down_seconds": 942.1,
+  "sent_while_bridge_down": 927,
+  "lost_while_bridge_down": 428,
+  "loss_pct_while_bridge_down": 46.17,
+  "sent_while_bridge_up": 1223,
+  "lost_while_bridge_up": 0,
+  "loss_pct_while_bridge_up": 0.0,
+  "cut_down_events": 1,
+  "cut_down_seconds": 120.1,
+  "sent_while_cut_down": 1173,
+  "lost_while_cut_down": 428,
+  "loss_pct_while_cut_down": 36.488,
+  "sent_while_cut_up": 977,
+  "lost_while_cut_up": 0,
+  "loss_pct_while_cut_up": 0.0,
+  "mttr_s": 20.6,
+  "mttr_per_cut_s": [
+    20.6
+  ],
+  "disconnects": 1,
+  "reconnects": 1,
+  "publish_failed": 229,
+  "qos": 1
+}

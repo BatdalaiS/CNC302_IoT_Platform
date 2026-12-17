@@ -1,0 +1,3 @@
+ts,elapsed_s,target,label,broker_connections,broker_msg_in_rate,broker_dropped_total,broker_store_count,emqx_connections,emqx_live_connections,emqx_topics,emqx_subscriptions,emqx_msg_received,emqx_msg_sent,emqx_msg_dropped,emqx_retained,cpu_emqx,mem_emqx_mib,mem_emqx_pct,cpu_mosquitto,mem_mosquitto_mib,mem_mosquitto_pct,cpu_influxdb,mem_influxdb_mib,mem_influxdb_pct,cpu_total_pct,load1,mem_available_mib,swap_used_mib,swap_in_pages_s,swap_out_pages_s,net_tx_mbit,net_rx_mbit,temp_c,throttled
+2026-12-16T12:45:01.089374+00:00,0.0,edge,ramp,,,,,,,,,,,,,,,,0.16,4.2,3.31,0.18,23.0,2.40,0.34,0.0,534.0,30.3,0.0,0.0,0.03,0.04,38.6,0x0
+2026-12-16T12:45:07.368969+00:00,6.3,edge,ramp,,,,,,,,,,,,,,,,0.22,4.7,3.64,0.16,23.6,2.47,0.38,0.0,534.8,30.3,0.2,0.0,0.01,0.03,37.6,0x0

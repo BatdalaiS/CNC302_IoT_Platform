@@ -1,0 +1,4 @@
+path,host,qos,payload_bytes,sent,received,lost,loss_pct,duplicates,p50_ms,p95_ms,p99_ms,max_ms,mean_ms,throughput_msg_s,publish_span_s,publish_rate_msg_s,subscribers
+loopback,localhost,0,200,500,500,0,0.0,0,1.591,2.395,2.581,32.825,1.866,95.4,5.25,95.2,1
+loopback,localhost,1,200,500,500,0,0.0,0,1.938,2.839,3.119,3.403,1.934,95.1,5.268,94.9,1
+loopback,localhost,2,200,500,500,0,0.0,0,5.009,5.439,8.065,9.894,5.041,94.2,5.324,93.9,1
