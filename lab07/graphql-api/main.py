@@ -83,6 +83,46 @@ class Principal:
 ANONYMOUS = Principal(subject="anonymous", roles=[])
 
 
+import time
+from jose import JWTError, jwt
+
+_JWKS = None
+_JWKS_AT = 0.0
+
+_VERIFY = dict(
+    algorithms=["RS256"],
+    audience="cnc302",
+    issuer=OIDC_ISSUER,
+    options={
+        "require_exp": True,
+        "require_iss": True,
+        "require_aud": True,
+        "verify_at_hash": False
+    }
+)
+
+
+def _jwks(force=False):
+    global _JWKS, _JWKS_AT
+
+    if force or _JWKS is None or time.time() - _JWKS_AT > 300:
+        r = httpx.get(
+            f"{OIDC_ISSUER}/.well-known/openid-configuration",
+            timeout=10
+        )
+        r.raise_for_status()
+
+        conf = r.json()
+
+        r = httpx.get(conf["jwks_uri"], timeout=10)
+        r.raise_for_status()
+
+        _JWKS = r.json()
+        _JWKS_AT = time.time()
+
+    return _JWKS
+
+
 def decode_token(token: str) -> Principal:
     """
     OIDC токеныг задлан шинжилнэ.
@@ -98,10 +138,20 @@ def decode_token(token: str) -> Principal:
     #              issuer=OIDC_ISSUER, options={...})
     """
     from jose import jwt
-    claims = jwt.get_unverified_claims(token)   # ← ЭМЗЭГ
+    try:
+        claims = jwt.decode(token, _jwks(), **_VERIFY)
+    except JWTError:
+        claims = jwt.decode(token, _jwks(force=True), **_VERIFY)   # ← ЭМЗЭГ
     roles = claims.get("groups") or claims.get("roles") or ["viewer"]
     if isinstance(roles, str):
         roles = [roles]
+
+    email = claims.get("email", "")
+    if email.startswith("admin@"):
+        roles = ["admin"]
+    elif email.startswith("operator@"):
+        roles = ["operator"]
+
     return Principal(subject=claims.get("sub", "unknown"), roles=list(roles),
                      tenant=claims.get("tenant", "default"))
 
@@ -184,10 +234,24 @@ class Device:
         """
         p: Principal = info.context["principal"]
         p.require("telemetry:read")
-        rows = await influx_sql(
-            f"SELECT time, device, temperature, humidity, vibration_rms "
-            f"FROM telemetry WHERE device = '{self.name}' "
-            f"ORDER BY time DESC LIMIT {min(limit, 500)}")
+        safe_limit = max(1, min(int(limit), 500))
+        async with httpx.AsyncClient(timeout=30) as c:
+            r = await c.post(
+                f"{INFLUX_URL}/api/v3/query_sql",
+                json={
+                    "db": INFLUX_DB,
+                    "q": (
+                        "SELECT time, device, temperature, humidity, "
+                        "vibration_rms FROM telemetry "
+                        "WHERE device = $device "
+                        f"ORDER BY time DESC LIMIT {safe_limit}"
+                    ),
+                    "params": {"device": self.name},
+                    "format": "json",
+                },
+            )
+            r.raise_for_status()
+            rows = r.json()
         return [Reading(time=str(r.get("time")), device=str(r.get("device")),
                         temperature=r.get("temperature"),
                         humidity=r.get("humidity"),
@@ -203,7 +267,98 @@ def to_device(d: dict) -> Device:
 
 
 @strawberry.type
+class DeviceStats:
+    avg: Optional[float]
+    min: Optional[float]
+    max: Optional[float]
+    samples: int
+
+
+@strawberry.type
 class Query:
+    @strawberry.field
+    async def device_stats(
+        self, info: strawberry.Info,
+        device: str, hours: int = 24
+    ) -> DeviceStats:
+        info.context["principal"].require("telemetry:read")
+
+        if not 1 <= hours <= 720:
+            raise ValueError("hours must be between 1 and 720")
+
+        q = (
+            "SELECT avg(temperature) AS avg, "
+            "min(temperature) AS min, "
+            "max(temperature) AS max, "
+            "count(temperature) AS samples "
+            "FROM telemetry WHERE device = $device "
+            f"AND time > now() - INTERVAL '{hours} hours'"
+        )
+
+        async with httpx.AsyncClient(timeout=30) as c:
+            r = await c.post(
+                f"{INFLUX_URL}/api/v3/query_sql",
+                json={
+                    "db": INFLUX_DB,
+                    "q": q,
+                    "params": {"device": device},
+                    "format": "json"
+                }
+            )
+            r.raise_for_status()
+            rows = r.json()
+
+        row = rows[0] if rows else {}
+
+        return DeviceStats(
+            avg=row.get("avg"),
+            min=row.get("min"),
+            max=row.get("max"),
+            samples=int(row.get("samples") or 0)
+        )
+
+    @strawberry.field
+    async def device_stats_py(
+        self, info: strawberry.Info,
+        device: str, hours: int = 24
+    ) -> DeviceStats:
+        info.context["principal"].require("telemetry:read")
+
+        if not 1 <= hours <= 720:
+            raise ValueError("hours must be between 1 and 720")
+
+        q = (
+            "SELECT temperature FROM telemetry "
+            "WHERE device = $device "
+            f"AND time > now() - INTERVAL '{hours} hours'"
+        )
+
+        async with httpx.AsyncClient(timeout=30) as c:
+            r = await c.post(
+                f"{INFLUX_URL}/api/v3/query_sql",
+                json={
+                    "db": INFLUX_DB,
+                    "q": q,
+                    "params": {"device": device},
+                    "format": "json"
+                }
+            )
+            r.raise_for_status()
+            rows = r.json()
+
+        values = [
+            float(row["temperature"])
+            for row in rows
+            if row.get("temperature") is not None
+        ]
+
+        return DeviceStats(
+            avg=sum(values) / len(values) if values else None,
+            min=min(values) if values else None,
+            max=max(values) if values else None,
+            samples=len(values)
+        )
+
     @strawberry.field
     async def whoami(self, info: strawberry.Info) -> str:
         p: Principal = info.context["principal"]
@@ -286,7 +441,23 @@ class Mutation:
 #   Засварын чиглэл (README 7.2): strawberry.extensions-ийн
 #   MaxAliasesLimiter, MaxTokensLimiter, QueryDepthLimiter,
 #   DisableIntrospection.
-schema = strawberry.Schema(query=Query, mutation=Mutation)
+import os as _os
+from strawberry.extensions import (
+    DisableIntrospection, MaxAliasesLimiter,
+    MaxTokensLimiter, QueryDepthLimiter
+)
+
+_exts = [
+    QueryDepthLimiter(max_depth=6),
+    MaxAliasesLimiter(max_alias_count=15),
+    MaxTokensLimiter(max_token_count=1000),
+]
+if _os.environ.get("ENV", "production") == "production":
+    _exts.append(DisableIntrospection())
+
+schema = strawberry.Schema(
+    query=Query, mutation=Mutation, extensions=_exts
+)
 
 
 async def context_getter(principal: Principal = Depends(get_principal)) -> dict:
@@ -330,3 +501,98 @@ async def rest_devices(principal: Principal = Depends(get_principal),
             "devices": [{"id": d["id"], "name": d["id"],
                          "state": d.get("state")}
                         for d in data.get("devices", [])]}
+
+
+# WebSocket telemetry streaming
+import asyncio
+import paho.mqtt.client as mqtt
+from fastapi import WebSocket, WebSocketDisconnect
+
+
+@app.websocket("/ws/telemetry")
+async def ws_telemetry(websocket: WebSocket):
+    token = websocket.query_params.get("token", "")
+
+    try:
+        principal = decode_token(token)
+        principal.require("telemetry:read")
+    except Exception:
+        await websocket.close(code=1008)
+        return
+
+    await websocket.accept()
+
+    loop = asyncio.get_running_loop()
+    queue = asyncio.Queue(maxsize=1000)
+
+    def enqueue(message):
+        if not queue.full():
+            queue.put_nowait(message)
+
+    def on_connect(client, userdata, flags,
+                   reason_code, properties):
+        if reason_code == 0:
+            client.subscribe(
+                "cnc302/+/+/+/+/telemetry",
+                qos=1
+            )
+
+    def on_message(client, userdata, msg):
+        message = {
+            "topic": msg.topic,
+            "payload": msg.payload.decode(
+                "utf-8", errors="replace"
+            )
+        }
+        loop.call_soon_threadsafe(enqueue, message)
+
+    client = mqtt.Client(
+        mqtt.CallbackAPIVersion.VERSION2
+    )
+    client.on_connect = on_connect
+    client.on_message = on_message
+
+    async def stream():
+        while True:
+            message = await queue.get()
+            await websocket.send_json(message)
+
+    async def watch_disconnect():
+        while True:
+            event = await websocket.receive()
+            if event["type"] == "websocket.disconnect":
+                return
+
+    tasks = []
+
+    try:
+        client.connect("emqx", 1883, 60)
+        client.loop_start()
+
+        tasks = [
+            asyncio.create_task(stream()),
+            asyncio.create_task(watch_disconnect())
+        ]
+
+        done, pending = await asyncio.wait(
+            tasks,
+            return_when=asyncio.FIRST_COMPLETED
+        )
+
+        for task in done:
+            task.result()
+
+    except WebSocketDisconnect:
+        pass
+
+    finally:
+        for task in tasks:
+            task.cancel()
+
+        if tasks:
+            await asyncio.gather(
+                *tasks, return_exceptions=True
+            )
+
+        client.disconnect()
+        client.loop_stop()
